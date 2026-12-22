@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nordisk kärnkraft",
+        "description": "Lägg till livedata för Sveriges sex kärnreaktorer från nordiskkarnkraft.se. Dashboardkortet installeras automatiskt och använder ingen iframe.",
+        "data": {
+          "country": "Land"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Nordisk kärnkraft är redan konfigurerat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativ för Nordisk kärnkraft",
+        "description": "Välj hur ofta Home Assistant hämtar data från nordiskkarnkraft.se. Webbplatsen uppdaterar sin data var femte minut.",
+        "data": {
+          "scan_interval": "Uppdateringsintervall (sekunder)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_output": {
+        "name": "Total effekt"
+      },
+      "total_capacity": {
+        "name": "Total kapacitet"
+      },
+      "utilization": {
+        "name": "Utnyttjandegrad"
+      },
+      "reactors_online": {
+        "name": "Reaktorer i drift"
+      },
+      "offline_capacity": {
+        "name": "Kapacitet ur drift"
+      },
+      "last_updated": {
+        "name": "Senast uppdaterad"
+      },
+      "next_expected_return": {
+        "name": "Nästa förväntade återstart"
+      },
+      "overview": {
+        "name": "Liveögonblick"
+      },
+      "reactor_output": {
+        "name": "Effekt"
+      },
+      "reactor_capacity": {
+        "name": "Kapacitet"
+      },
+      "reactor_utilization": {
+        "name": "Utnyttjandegrad"
+      },
+      "reactor_status": {
+        "name": "Status"
+      },
+      "reactor_expected_return": {
+        "name": "Förväntad återstart"
+      },
+      "plant_output": {
+        "name": "Effekt"
+      },
+      "plant_capacity": {
+        "name": "Kapacitet"
+      },
+      "plant_utilization": {
+        "name": "Utnyttjandegrad"
+      },
+      "plant_status": {
+        "name": "Status"
+      },
+      "plant_reactors_online": {
+        "name": "Reaktorer i drift"
+      }
+    },
+    "binary_sensor": {
+      "reactor_online": {
+        "name": "I drift"
+      }
+    }
+  }
+}

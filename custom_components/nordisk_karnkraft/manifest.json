@@ -1,0 +1,13 @@
+{
+  "domain": "nordisk_karnkraft",
+  "name": "Nordic Nuclear Power",
+  "codeowners": ["@your-github-username"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/your-github-username/ha-nordic-nuclear-power",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/your-github-username/ha-nordic-nuclear-power/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

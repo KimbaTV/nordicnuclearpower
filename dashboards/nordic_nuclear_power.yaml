@@ -1,0 +1,8 @@
+title: Nordic Nuclear Power
+views:
+  - title: Nuclear Power
+    path: nuclear-power
+    icon: mdi:atom
+    cards:
+      - type: custom:nordic-nuclear-power-card
+        max_revisions: 6

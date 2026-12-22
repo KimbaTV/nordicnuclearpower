@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nordic Nuclear Power",
+        "description": "Add live data for Sweden's six nuclear reactors from nordiskkarnkraft.se. The dashboard card is installed automatically and does not use an iframe.",
+        "data": {
+          "country": "Country"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Nordic Nuclear Power is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nordic Nuclear Power options",
+        "description": "Choose how often Home Assistant checks nordiskkarnkraft.se. The site updates its data every 5 minutes.",
+        "data": {
+          "scan_interval": "Update interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_output": {
+        "name": "Total output"
+      },
+      "total_capacity": {
+        "name": "Total capacity"
+      },
+      "utilization": {
+        "name": "Utilization"
+      },
+      "reactors_online": {
+        "name": "Reactors online"
+      },
+      "offline_capacity": {
+        "name": "Offline capacity"
+      },
+      "last_updated": {
+        "name": "Last updated"
+      },
+      "next_expected_return": {
+        "name": "Next expected return"
+      },
+      "overview": {
+        "name": "Live snapshot"
+      },
+      "reactor_output": {
+        "name": "Output"
+      },
+      "reactor_capacity": {
+        "name": "Capacity"
+      },
+      "reactor_utilization": {
+        "name": "Utilization"
+      },
+      "reactor_status": {
+        "name": "Status"
+      },
+      "reactor_expected_return": {
+        "name": "Expected return"
+      },
+      "plant_output": {
+        "name": "Output"
+      },
+      "plant_capacity": {
+        "name": "Capacity"
+      },
+      "plant_utilization": {
+        "name": "Utilization"
+      },
+      "plant_status": {
+        "name": "Status"
+      },
+      "plant_reactors_online": {
+        "name": "Reactors online"
+      }
+    },
+    "binary_sensor": {
+      "reactor_online": {
+        "name": "Online"
+      }
+    }
+  }
+}

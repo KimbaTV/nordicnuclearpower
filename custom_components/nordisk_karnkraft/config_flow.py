@@ -1,4 +1,4 @@
-"""Config flow for Nordic Nuclear Power."""
+"""Config flow for Swedish Power."""
 
 from __future__ import annotations
 
@@ -16,17 +16,21 @@ from homeassistant.core import callback
 
 from .const import (
     CONF_COUNTRY,
+    CONF_HYDRO_SCAN_INTERVAL,
     CONF_SCAN_INTERVAL,
     COUNTRY_SE,
+    DEFAULT_HYDRO_SCAN_INTERVAL,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    MAX_HYDRO_SCAN_INTERVAL,
     MAX_SCAN_INTERVAL,
+    MIN_HYDRO_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
     NAME,
 )
 
 
-class NordicNuclearPowerConfigFlow(ConfigFlow, domain=DOMAIN):
+class SwedishPowerConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the initial configuration."""
 
     VERSION = 1
@@ -59,13 +63,13 @@ class NordicNuclearPowerConfigFlow(ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(
         config_entry: ConfigEntry,
-    ) -> "NordicNuclearPowerOptionsFlow":
+    ) -> "SwedishPowerOptionsFlow":
         """Create the options flow."""
-        return NordicNuclearPowerOptionsFlow(config_entry)
+        return SwedishPowerOptionsFlow(config_entry)
 
 
-class NordicNuclearPowerOptionsFlow(OptionsFlow):
-    """Allow the user to tune the polling interval."""
+class SwedishPowerOptionsFlow(OptionsFlow):
+    """Allow the user to tune the polling intervals."""
 
     def __init__(self, config_entry: ConfigEntry) -> None:
         self._config_entry = config_entry
@@ -80,23 +84,43 @@ class NordicNuclearPowerOptionsFlow(OptionsFlow):
                 data={
                     CONF_SCAN_INTERVAL: int(
                         user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
-                    )
+                    ),
+                    CONF_HYDRO_SCAN_INTERVAL: int(
+                        user_input.get(
+                            CONF_HYDRO_SCAN_INTERVAL,
+                            DEFAULT_HYDRO_SCAN_INTERVAL,
+                        )
+                    ),
                 },
             )
 
-        current = int(
+        current_nuclear = int(
             self._config_entry.options.get(
                 CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
+            )
+        )
+        current_hydro = int(
+            self._config_entry.options.get(
+                CONF_HYDRO_SCAN_INTERVAL, DEFAULT_HYDRO_SCAN_INTERVAL
             )
         )
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_SCAN_INTERVAL, default=current): vol.All(
+                    vol.Required(CONF_SCAN_INTERVAL, default=current_nuclear): vol.All(
                         vol.Coerce(int),
                         vol.Range(min=MIN_SCAN_INTERVAL, max=MAX_SCAN_INTERVAL),
-                    )
+                    ),
+                    vol.Required(
+                        CONF_HYDRO_SCAN_INTERVAL, default=current_hydro
+                    ): vol.All(
+                        vol.Coerce(int),
+                        vol.Range(
+                            min=MIN_HYDRO_SCAN_INTERVAL,
+                            max=MAX_HYDRO_SCAN_INTERVAL,
+                        ),
+                    ),
                 }
             ),
         )

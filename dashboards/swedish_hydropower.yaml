@@ -1,0 +1,8 @@
+title: Swedish Hydropower
+views:
+  - title: Hydropower
+    path: hydropower
+    icon: mdi:hydro-power
+    cards:
+      - type: custom:swedish-hydropower-card
+        max_plants: 12

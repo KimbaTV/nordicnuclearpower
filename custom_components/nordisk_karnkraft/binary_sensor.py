@@ -1,4 +1,4 @@
-"""Binary sensors for Nordic Nuclear Power."""
+"""Binary sensors for Swedish Power."""
 
 from __future__ import annotations
 
@@ -18,9 +18,10 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN
 from .coordinator import NordicNuclearPowerCoordinator
 from .parser import BASE_URL
+from .runtime import SwedishPowerRuntimeData
 from .sensor import _find_reactor, _power, async_get_hub_device
 
-type NordicNuclearPowerConfigEntry = ConfigEntry[NordicNuclearPowerCoordinator]
+type NordicNuclearPowerConfigEntry = ConfigEntry[SwedishPowerRuntimeData]
 
 ONLINE_DESCRIPTION = BinarySensorEntityDescription(
     key="reactor_online",
@@ -85,7 +86,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up binary sensors from a config entry."""
-    coordinator = entry.runtime_data
+    coordinator = entry.runtime_data.nuclear
     data = coordinator.data
     hub_device = async_get_hub_device(hass, entry)
     entities: list[NordicReactorOnlineBinarySensor] = []
@@ -95,7 +96,7 @@ async def async_setup_entry(
         reactor_info = DeviceInfo(
             identifiers={(DOMAIN, rid)},
             name=reactor["name"],
-            manufacturer="Nordic Nuclear Power",
+            manufacturer="Swedish Power",
             model=reactor.get("reactor_model") or "Nuclear reactor",
             via_device_id=hub_device.id,
             configuration_url=f"{BASE_URL}/en/se/{plant_id}/{rid}",

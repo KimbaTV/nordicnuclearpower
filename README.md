@@ -1,59 +1,61 @@
-# Nordic Nuclear Power for Home Assistant
+# Swedish Power for Home Assistant
 
-A custom Home Assistant integration and Lovelace card for live Swedish nuclear power data from [nordiskkarnkraft.se](https://www.nordiskkarnkraft.se/en/se).
+A custom Home Assistant integration with two Lovelace cards:
 
-- **No iframe** — the card is a native Web Component rendered with HTML, CSS and SVG.
-- **No external frontend dependencies** — no CDN, no build step, no separate HACS plugin.
-- **Automatic card registration** — the integration serves and globally loads the card; you only install and configure the integration.
-- **Live data** — total output, capacity, utilization, reactor status, outages, plants, ownership and planned revisions.
-- **English UI** — English is the default; Swedish translations are included for Home Assistant entity/config UI.
+- **Nordic Nuclear Power** — live Swedish nuclear data from [nordiskkarnkraft.se](https://www.nordiskkarnkraft.se/en/se).
+- **Swedish Hydropower** — live Swedish hydropower data from [Kilowattlas / ENTSO-E](https://app.kilowattlas.com/sv/elproduktion/sverige/vattenkraft) and river flow from [SMHI](https://www.smhi.se/data/sjoar-och-vattendrag/vattenforing).
+
+Both cards are native Web Components rendered with HTML, CSS and SVG:
+
+- **No iframe** and no external frontend dependencies, CDN or build step.
+- **Automatic card registration** — the integration serves and globally loads both cards; you only install and configure the integration.
+- **No manual Lovelace resource** is required.
+- **English UI** is the default; Swedish translations are included for Home Assistant entity/config UI.
 
 ## Repository layout
 
 ```text
-custom_components/nordisk_karnkraft/   Home Assistant custom integration
-  frontend/nordic-nuclear-power-card.js  Bundled Lovelace card
-dashboards/nordic_nuclear_power.yaml   Example Lovelace dashboard
-hacs.json                              HACS metadata
+custom_components/nordisk_karnkraft/        Home Assistant custom integration
+  frontend/nordic-nuclear-power-card.js     Nuclear dashboard card
+  frontend/swedish-hydropower-card.js       Hydropower dashboard card
+  hydro_plants.json                         Top Swedish hydropower plants metadata
+dashboards/nordic_nuclear_power.yaml        Example nuclear dashboard
+dashboards/swedish_hydropower.yaml          Example hydropower dashboard
+hacs.json                                   HACS metadata
 ```
 
-## Before you upload to GitHub
+## Upload to GitHub
 
-Replace the placeholder `your-github-username` with your GitHub username in:
-
-- `custom_components/nordisk_karnkraft/manifest.json`
-- `custom_components/nordisk_karnkraft/frontend/nordic-nuclear-power-card.js`
-
-For example, on macOS/Linux:
-
-```bash
-GH_USER="YOUR_GITHUB_USERNAME"  # replace with your GitHub username
-sed -i "s/your-github-username/${GH_USER}/g" \
-  custom_components/nordisk_karnkraft/manifest.json \
-  custom_components/nordisk_karnkraft/frontend/nordic-nuclear-power-card.js
-```
-
-Then upload the contents of this folder to a new **public** GitHub repository (for example `ha-nordic-nuclear-power`) and create a release/tag such as `v1.0.0`. HACS custom repositories install most reliably from a release.
+The integration and cards are already configured for GitHub user `KimbaTV`. Upload the contents of this folder to a new **public** GitHub repository named `ha-nordic-nuclear-power` (`https://github.com/KimbaTV/ha-nordic-nuclear-power`) and create a release/tag such as `v1.1.0`. HACS custom repositories install most reliably from a release.
 
 Recommended repository settings:
 
-- **Description**: `Home Assistant integration and Lovelace card for live Swedish nuclear power data`
-- **Topics**: `home-assistant`, `hacs`, `hacs-integration`, `nuclear-power`, `sweden`
+- **Description**: `Home Assistant integration and Lovelace cards for live Swedish nuclear and hydropower data`
+- **Topics**: `home-assistant`, `hacs`, `hacs-integration`, `nuclear-power`, `hydropower`, `sweden`
 
 ## Install with HACS
 
 1. In Home Assistant, open **HACS**.
 2. Open the three-dot menu → **Custom repositories**.
-3. Add your repository URL, e.g. `https://github.com/YOUR_GITHUB_USERNAME/ha-nordic-nuclear-power`.
+3. Add the repository URL: `https://github.com/KimbaTV/ha-nordic-nuclear-power`.
 4. Choose category **Integration** and click **Add**.
-5. Find **Nordic Nuclear Power** in HACS and click **Download**.
+5. Find **Swedish Power** in HACS and click **Download**.
 6. Restart Home Assistant.
-7. Go to **Settings → Devices & services → Add integration** and search for **Nordic Nuclear Power**.
-8. Confirm **Sweden** and submit. The integration creates its sensors and devices immediately.
+7. Go to **Settings → Devices & services → Add integration** and search for **Swedish Power**.
+8. Confirm **Sweden** and submit. The integration creates nuclear and hydropower devices and sensors immediately.
 
-The card module is served at `/nordisk_karnkraft/nordic-nuclear-power-card.js` and loaded globally by the integration. You do **not** need to add a Lovelace resource manually.
+If you already installed the earlier **Nordic Nuclear Power** version, updating the same repository and restarting Home Assistant keeps your existing config entry and adds the hydropower card, device and sensors.
 
-## Add the dashboard card
+The card modules are served at:
+
+- `/nordisk_karnkraft/nordic-nuclear-power-card.js`
+- `/nordisk_karnkraft/swedish-hydropower-card.js`
+
+Both are loaded globally by the integration. You do **not** need to add a Lovelace resource manually.
+
+## Add the dashboard cards
+
+### Nuclear card
 
 Open your dashboard → **Edit dashboard** → **Add card** → **Manual**, then paste:
 
@@ -62,11 +64,23 @@ type: custom:nordic-nuclear-power-card
 max_revisions: 6
 ```
 
-Alternatively, open **Raw configuration editor** and add the example view from [`dashboards/nordic_nuclear_power.yaml`](dashboards/nordic_nuclear_power.yaml).
+### Hydropower card
 
-The card finds the live snapshot automatically by looking for the sensor attribute `nk_role: overview`. If needed, you can point it at a specific entity with `entity: sensor.nordic_nuclear_power_live_snapshot`.
+```yaml
+type: custom:swedish-hydropower-card
+max_plants: 12
+```
 
-### Card options
+Alternatively, open **Raw configuration editor** and use the example views in [`dashboards/nordic_nuclear_power.yaml`](dashboards/nordic_nuclear_power.yaml) and [`dashboards/swedish_hydropower.yaml`](dashboards/swedish_hydropower.yaml).
+
+Each card finds its live snapshot automatically:
+
+- Nuclear card: sensor attribute `nk_role: overview`
+- Hydropower card: sensor attribute `nk_role: hydro_overview`
+
+If needed, point a card at a specific entity with `entity: sensor.nordic_nuclear_power_live_snapshot` or `entity: sensor.swedish_hydropower_live_snapshot`.
+
+### Nuclear card options
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -79,28 +93,58 @@ The card finds the live snapshot automatically by looking for the sensor attribu
 | `show_footer` | `true` | Show the card footer. |
 | `max_revisions` | `6` | Number of revisions shown before **Show all**. |
 
+### Hydropower card options
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `entity` | auto-discovered | Overview sensor to read the snapshot from. |
+| `show_header` | `true` | Show the card header. |
+| `show_zones` | `true` | Show SE1–SE4 bidding-zone cards. |
+| `show_plants` | `true` | Show the largest hydropower plant cards. |
+| `show_rivers` | `true` | Show the SMHI river-flow panel. |
+| `show_footer` | `true` | Show the card footer. |
+| `max_plants` | `12` | Number of plant cards to show (1–12). |
+
 ## Entities
 
 The integration creates:
+
+### Nuclear
 
 - Global sensors: total output, total capacity, utilization, reactors online, offline capacity, last updated, next expected return, and a diagnostic **Live snapshot** sensor that carries the card data.
 - Per-reactor sensors: output, capacity, utilization, status, expected return, and an **Online** binary sensor.
 - Per-plant sensors: output, capacity, utilization, status, and reactors online.
 
-The `snapshot` attribute on the diagnostic **Live snapshot** sensor is excluded from the recorder to avoid database bloat.
+### Hydropower
+
+- Global sensors: total output, total capacity, utilization, plants, last updated, and a diagnostic **Live snapshot** sensor that carries the card data.
+- Per-zone sensors (SE1–SE4): output, capacity, utilization, and plants.
+
+The `snapshot` attributes on the diagnostic **Live snapshot** sensors are excluded from the recorder to avoid database bloat.
 
 ## Options
 
-Open the integration entry → **Configure** to change the polling interval. The default is 300 seconds (5 minutes), matching the site's update cadence; the allowed range is 60–3600 seconds.
+Open the integration entry → **Configure** to change the polling intervals:
 
-## Data source
+- **Nuclear update interval**: default 300 seconds (5 minutes), matching nordiskkarnkraft.se; allowed range 60–3600 seconds.
+- **Hydropower update interval**: default 900 seconds (15 minutes), matching Kilowattlas / SMHI; allowed range 300–3600 seconds.
 
-This is an unofficial project and is not affiliated with nordiskkarnkraft.se. Data is read from the site's public live API (`/api/live/se`) and its English Sweden page (`/en/se`). Outage dates come from the operators' latest outage messages and can change.
+## Data sources
+
+This is an unofficial project and is not affiliated with nordiskkarnkraft.se, Kilowattlas or SMHI.
+
+- **Nuclear**: data is read from nordiskkarnkraft.se's public live API (`/api/live/se`) and its English Sweden page (`/en/se`). Outage dates come from the operators' latest outage messages and can change.
+- **Hydropower totals and zones**: public Kilowattlas pages, based on ENTSO-E production data. The national total and bidding-zone totals update at 15-minute resolution.
+- **Hydropower per-plant output**: model estimates shown on each public Kilowattlas plant page. These are estimates, not metered production, and can differ from actual output.
+- **River flow**: SMHI's open hydrological observation API, latest 15-minute values for selected monitoring stations in major rivers.
 
 ## Troubleshooting
 
-- **Card not found**: confirm the integration is installed and loaded, restart Home Assistant, and reload the browser page. The module URL should return JavaScript: `/nordisk_karnkraft/nordic-nuclear-power-card.js`.
-- **No data yet**: open **Settings → Devices & services** and check that the **Nordic Nuclear Power** entry loaded without errors. Check the log for `nordisk_karnkraft`.
+- **Card not found**: confirm the integration is installed and loaded, restart Home Assistant, and reload the browser page. The module URLs should return JavaScript:
+  - `/nordisk_karnkraft/nordic-nuclear-power-card.js`
+  - `/nordisk_karnkraft/swedish-hydropower-card.js`
+- **No data yet**: open **Settings → Devices & services** and check that the **Swedish Power** entry loaded without errors. Check the log for `nordisk_karnkraft`.
+- **Hydropower card shows no data**: check the `sensor.swedish_hydropower_live_snapshot` entity (the entity ID may have a suffix depending on your system language) and look for warnings about Kilowattlas or SMHI in the log.
 - **After updating via HACS**: restart Home Assistant and hard-refresh the browser if the old card is cached.
 
 ## License

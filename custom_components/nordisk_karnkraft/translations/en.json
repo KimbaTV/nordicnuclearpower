@@ -2,24 +2,25 @@
   "config": {
     "step": {
       "user": {
-        "title": "Nordic Nuclear Power",
-        "description": "Add live data for Sweden's six nuclear reactors from nordiskkarnkraft.se. The dashboard card is installed automatically and does not use an iframe.",
+        "title": "Swedish Power",
+        "description": "Add live data for Sweden's six nuclear reactors and hydropower from nordiskkarnkraft.se, Kilowattlas/ENTSO-E and SMHI. Both dashboard cards are installed automatically and do not use an iframe.",
         "data": {
           "country": "Country"
         }
       }
     },
     "abort": {
-      "single_instance_allowed": "Nordic Nuclear Power is already configured."
+      "single_instance_allowed": "Swedish Power is already configured."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Nordic Nuclear Power options",
-        "description": "Choose how often Home Assistant checks nordiskkarnkraft.se. The site updates its data every 5 minutes.",
+        "title": "Swedish Power options",
+        "description": "Choose how often Home Assistant checks nuclear and hydropower sources. Nuclear updates every 5 minutes at the source; hydropower updates every 15 minutes.",
         "data": {
-          "scan_interval": "Update interval (seconds)"
+          "scan_interval": "Nuclear update interval (seconds)",
+          "hydro_scan_interval": "Hydropower update interval (seconds)"
         }
       }
     }
@@ -79,6 +80,36 @@
       },
       "plant_reactors_online": {
         "name": "Reactors online"
+      },
+      "hydro_total_output": {
+        "name": "Total output"
+      },
+      "hydro_total_capacity": {
+        "name": "Total capacity"
+      },
+      "hydro_utilization": {
+        "name": "Utilization"
+      },
+      "hydro_plant_count": {
+        "name": "Plants"
+      },
+      "hydro_last_updated": {
+        "name": "Last updated"
+      },
+      "hydro_overview": {
+        "name": "Live snapshot"
+      },
+      "hydro_zone_output": {
+        "name": "Output"
+      },
+      "hydro_zone_capacity": {
+        "name": "Capacity"
+      },
+      "hydro_zone_utilization": {
+        "name": "Utilization"
+      },
+      "hydro_zone_plant_count": {
+        "name": "Plants"
       }
     },
     "binary_sensor": {

@@ -1142,7 +1142,7 @@ if (!window.customCards.some((card) => card.type === "nordic-nuclear-power-card"
     description:
       "Live dashboard for Sweden's nuclear reactors: output, utilization, outages, plants and planned revisions. No iframe.",
     preview: true,
-    documentationURL: "https://github.com/your-github-username/ha-nordic-nuclear-power",
+    documentationURL: "https://github.com/KimbaTV/ha-nordic-nuclear-power",
   });
 }
 

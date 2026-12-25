@@ -2,24 +2,25 @@
   "config": {
     "step": {
       "user": {
-        "title": "Nordisk kärnkraft",
-        "description": "Lägg till livedata för Sveriges sex kärnreaktorer från nordiskkarnkraft.se. Dashboardkortet installeras automatiskt och använder ingen iframe.",
+        "title": "Svensk kraft",
+        "description": "Lägg till livedata för Sveriges sex kärnreaktorer och vattenkraft från nordiskkarnkraft.se, Kilowattlas/ENTSO-E och SMHI. Båda dashboardkorten installeras automatiskt och använder ingen iframe.",
         "data": {
           "country": "Land"
         }
       }
     },
     "abort": {
-      "single_instance_allowed": "Nordisk kärnkraft är redan konfigurerat."
+      "single_instance_allowed": "Svensk kraft är redan konfigurerat."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Alternativ för Nordisk kärnkraft",
-        "description": "Välj hur ofta Home Assistant hämtar data från nordiskkarnkraft.se. Webbplatsen uppdaterar sin data var femte minut.",
+        "title": "Alternativ för Svensk kraft",
+        "description": "Välj hur ofta Home Assistant hämtar kärnkraft och vattenkraft. Kärnkraften uppdateras var femte minut hos källan; vattenkraften var femtonde minut.",
         "data": {
-          "scan_interval": "Uppdateringsintervall (sekunder)"
+          "scan_interval": "Uppdateringsintervall kärnkraft (sekunder)",
+          "hydro_scan_interval": "Uppdateringsintervall vattenkraft (sekunder)"
         }
       }
     }
@@ -79,6 +80,36 @@
       },
       "plant_reactors_online": {
         "name": "Reaktorer i drift"
+      },
+      "hydro_total_output": {
+        "name": "Total effekt"
+      },
+      "hydro_total_capacity": {
+        "name": "Total kapacitet"
+      },
+      "hydro_utilization": {
+        "name": "Utnyttjandegrad"
+      },
+      "hydro_plant_count": {
+        "name": "Kraftverk"
+      },
+      "hydro_last_updated": {
+        "name": "Senast uppdaterad"
+      },
+      "hydro_overview": {
+        "name": "Liveögonblick"
+      },
+      "hydro_zone_output": {
+        "name": "Effekt"
+      },
+      "hydro_zone_capacity": {
+        "name": "Kapacitet"
+      },
+      "hydro_zone_utilization": {
+        "name": "Utnyttjandegrad"
+      },
+      "hydro_zone_plant_count": {
+        "name": "Kraftverk"
       }
     },
     "binary_sensor": {

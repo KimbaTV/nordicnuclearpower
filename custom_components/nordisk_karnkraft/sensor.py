@@ -1,4 +1,4 @@
-"""Sensor entities for Nordic Nuclear Power."""
+"""Sensor entities for Swedish Power (nuclear and hydropower)."""
 
 from __future__ import annotations
 
@@ -32,9 +32,11 @@ from .const import (
     SITE_URL,
 )
 from .coordinator import NordicNuclearPowerCoordinator
+from .hydro_sensor import async_setup_hydro_entry
 from .parser import BASE_URL
+from .runtime import SwedishPowerRuntimeData
 
-type NordicNuclearPowerConfigEntry = ConfigEntry[NordicNuclearPowerCoordinator]
+type NordicNuclearPowerConfigEntry = ConfigEntry[SwedishPowerRuntimeData]
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -415,7 +417,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up sensors from a config entry."""
-    coordinator = entry.runtime_data
+    coordinator = entry.runtime_data.nuclear
     data = coordinator.data
     entities: list[NordicNuclearPowerSensor] = []
 
@@ -458,7 +460,7 @@ async def async_setup_entry(
         reactor_info = DeviceInfo(
             identifiers={(DOMAIN, rid)},
             name=reactor["name"],
-            manufacturer="Nordic Nuclear Power",
+            manufacturer="Swedish Power",
             model=reactor.get("reactor_model") or "Nuclear reactor",
             via_device_id=hub_device.id,
             configuration_url=f"{BASE_URL}/en/se/{plant_id}/{rid}",
@@ -524,7 +526,7 @@ async def async_setup_entry(
         plant_info = DeviceInfo(
             identifiers={(DOMAIN, f"plant_{pid}")},
             name=plant["name"],
-            manufacturer="Nordic Nuclear Power",
+            manufacturer="Swedish Power",
             model=plant.get("reactor_type_summary") or "Nuclear power plant",
             via_device_id=hub_device.id,
             configuration_url=f"{BASE_URL}/en/se/{pid}",
@@ -586,3 +588,4 @@ async def async_setup_entry(
         )
 
     async_add_entities(entities)
+    await async_setup_hydro_entry(hass, entry, async_add_entities)

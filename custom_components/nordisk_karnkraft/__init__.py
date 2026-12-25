@@ -1,4 +1,4 @@
-"""The Nordic Nuclear Power integration."""
+"""The Swedish Power integration."""
 
 from __future__ import annotations
 
@@ -16,15 +16,19 @@ from .const import (
     CARD_URL_PATH,
     DATA_CARD_REGISTERED,
     DOMAIN,
+    HYDRO_CARD_JS_URL,
     PLATFORMS,
 )
 from .coordinator import NordicNuclearPowerCoordinator
+from .hydro_api import SwedishHydroClient
+from .hydro_coordinator import SwedishHydroCoordinator
+from .runtime import SwedishPowerRuntimeData
 
-type NordicNuclearPowerConfigEntry = ConfigEntry[NordicNuclearPowerCoordinator]
+type SwedishPowerConfigEntry = ConfigEntry[SwedishPowerRuntimeData]
 
 
 async def async_register_card(hass: HomeAssistant) -> None:
-    """Serve the Lovelace card and load it as a global frontend module."""
+    """Serve the Lovelace cards and load them as global frontend modules."""
     if hass.data.get(DATA_CARD_REGISTERED):
         return
     frontend_dir = Path(__file__).parent / "frontend"
@@ -32,20 +36,31 @@ async def async_register_card(hass: HomeAssistant) -> None:
         [StaticPathConfig(CARD_URL_PATH, str(frontend_dir), False)]
     )
     add_extra_js_url(hass, CARD_JS_URL)
+    add_extra_js_url(hass, HYDRO_CARD_JS_URL)
     hass.data[DATA_CARD_REGISTERED] = True
 
 
 async def async_setup_entry(
-    hass: HomeAssistant, entry: NordicNuclearPowerConfigEntry
+    hass: HomeAssistant, entry: SwedishPowerConfigEntry
 ) -> bool:
-    """Set up Nordic Nuclear Power from a config entry."""
+    """Set up Swedish Power from a config entry."""
     await async_register_card(hass)
 
     session = async_get_clientsession(hass)
-    client = NordicNuclearPowerClient(session)
-    coordinator = NordicNuclearPowerCoordinator(hass, entry, client)
-    await coordinator.async_config_entry_first_refresh()
-    entry.runtime_data = coordinator
+    nuclear_client = NordicNuclearPowerClient(session)
+    nuclear_coordinator = NordicNuclearPowerCoordinator(
+        hass, entry, nuclear_client
+    )
+    await nuclear_coordinator.async_config_entry_first_refresh()
+
+    hydro_client = SwedishHydroClient(session)
+    hydro_coordinator = SwedishHydroCoordinator(hass, entry, hydro_client)
+    await hydro_coordinator.async_refresh()
+
+    entry.runtime_data = SwedishPowerRuntimeData(
+        nuclear=nuclear_coordinator,
+        hydro=hydro_coordinator,
+    )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
@@ -53,14 +68,14 @@ async def async_setup_entry(
 
 
 async def _async_update_listener(
-    hass: HomeAssistant, entry: NordicNuclearPowerConfigEntry
+    hass: HomeAssistant, entry: SwedishPowerConfigEntry
 ) -> None:
     """Reload the config entry when options change."""
     await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(
-    hass: HomeAssistant, entry: NordicNuclearPowerConfigEntry
+    hass: HomeAssistant, entry: SwedishPowerConfigEntry
 ) -> bool:
     """Unload a config entry."""
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

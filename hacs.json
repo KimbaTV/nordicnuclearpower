@@ -1,5 +1,6 @@
 {
   "name": "Swedish Power",
   "render_readme": true,
-  "homeassistant": "2026.12.0"
+  "homeassistant": "2026.12.0",
+  "country": "SE"
 }

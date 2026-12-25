@@ -1,6 +1,7 @@
 {
   "domain": "nordisk_karnkraft",
   "name": "Swedish Power",
+  "categories": ["energy.meters_monitoring"],
   "codeowners": [
     "@KimbaTV"
   ],

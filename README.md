@@ -26,37 +26,6 @@ dashboards/swedish_hydropower.yaml          Example hydropower dashboard
 hacs.json                                   HACS metadata
 ```
 
-## Upload to GitHub
-
-The integration and cards are already configured for GitHub user `KimbaTV`. Upload the contents of this folder to a new **public** GitHub repository named `ha-nordic-nuclear-power` (`https://github.com/KimbaTV/ha-nordic-nuclear-power`) and create a release/tag such as `v1.1.0`. HACS custom repositories install most reliably from a release.
-
-Recommended repository settings on GitHub:
-
-- **Description**: `Home Assistant integration and Lovelace cards for live Swedish nuclear and hydropower data`
-- **Topics**: `home-assistant`, `hacs`, `hacs-integration`, `nuclear-power`, `hydropower`, `sweden`, `energy`, `lovelace`, `custom-card`, `entsoe`, `smhi`
-- **Issues**: enabled under **Settings → General → Features**
-- **Release**: publish a full release (not only a tag), for example `v1.1.0`
-- **License**: the repository includes an MIT license
-
-The repository also contains local brand assets at `custom_components/nordisk_karnkraft/brand/icon.png` (and `icon@2x.png`), so HACS validation does not depend on the external Home Assistant brands repository. The Swedish country code is set in `hacs.json`.
-
-You can configure the description and topics from the command line:
-
-```bash
-gh repo edit KimbaTV/ha-nordic-nuclear-power \
-  --description "Home Assistant integration and Lovelace cards for live Swedish nuclear and hydropower data" \
-  --add-topic home-assistant \
-  --add-topic hacs \
-  --add-topic hacs-integration \
-  --add-topic nuclear-power \
-  --add-topic hydropower \
-  --add-topic sweden \
-  --add-topic energy \
-  --add-topic lovelace \
-  --add-topic custom-card \
-  --add-topic entsoe \
-  --add-topic smhi
-```
 
 ## Install with HACS
 

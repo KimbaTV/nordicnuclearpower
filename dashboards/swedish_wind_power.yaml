@@ -1,0 +1,8 @@
+title: Swedish Wind Power
+views:
+  - title: Wind Power
+    path: wind-power
+    icon: mdi:wind-turbine
+    cards:
+      - type: custom:swedish-wind-power-card
+        max_plants: 12

@@ -14,7 +14,7 @@ from .const import (
     SMHI_RIVER_URL,
 )
 
-USER_AGENT = "HomeAssistant-SwedishPower/1.0"
+USER_AGENT = "HomeAssistant-SwedishPower/1.2"
 
 
 class SwedishHydroClient:

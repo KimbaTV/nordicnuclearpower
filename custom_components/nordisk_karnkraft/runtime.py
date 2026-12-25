@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from .coordinator import NordicNuclearPowerCoordinator
 from .hydro_coordinator import SwedishHydroCoordinator
+from .wind_coordinator import SwedishWindCoordinator
 
 
 @dataclass
@@ -14,3 +15,4 @@ class SwedishPowerRuntimeData:
 
     nuclear: NordicNuclearPowerCoordinator
     hydro: SwedishHydroCoordinator
+    wind: SwedishWindCoordinator

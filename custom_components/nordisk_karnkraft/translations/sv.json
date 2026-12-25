@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Svensk kraft",
-        "description": "Lägg till livedata för Sveriges sex kärnreaktorer och vattenkraft från nordiskkarnkraft.se, Kilowattlas/ENTSO-E och SMHI. Båda dashboardkorten installeras automatiskt och använder ingen iframe.",
+        "description": "Lägg till livedata för Sveriges sex kärnreaktorer, vattenkraft och vindkraft från nordiskkarnkraft.se, Kilowattlas/ENTSO-E, SMHI och ECMWF. Alla tre dashboardkort installeras automatiskt och använder ingen iframe.",
         "data": {
           "country": "Land"
         }
@@ -17,10 +17,11 @@
     "step": {
       "init": {
         "title": "Alternativ för Svensk kraft",
-        "description": "Välj hur ofta Home Assistant hämtar kärnkraft och vattenkraft. Kärnkraften uppdateras var femte minut hos källan; vattenkraften var femtonde minut.",
+        "description": "Välj hur ofta Home Assistant hämtar kärnkraft, vattenkraft och vindkraft. Kärnkraften uppdateras var femte minut hos källan; vattenkraften och vindkraften var femtonde minut.",
         "data": {
           "scan_interval": "Uppdateringsintervall kärnkraft (sekunder)",
-          "hydro_scan_interval": "Uppdateringsintervall vattenkraft (sekunder)"
+          "hydro_scan_interval": "Uppdateringsintervall vattenkraft (sekunder)",
+          "wind_scan_interval": "Uppdateringsintervall vindkraft (sekunder)"
         }
       }
     }
@@ -110,6 +111,36 @@
       },
       "hydro_zone_plant_count": {
         "name": "Kraftverk"
+      },
+      "wind_total_output": {
+        "name": "Total effekt"
+      },
+      "wind_total_capacity": {
+        "name": "Total kapacitet"
+      },
+      "wind_utilization": {
+        "name": "Utnyttjandegrad"
+      },
+      "wind_plant_count": {
+        "name": "Vindparker"
+      },
+      "wind_last_updated": {
+        "name": "Senast uppdaterad"
+      },
+      "wind_overview": {
+        "name": "Liveögonblick"
+      },
+      "wind_zone_output": {
+        "name": "Effekt"
+      },
+      "wind_zone_capacity": {
+        "name": "Kapacitet"
+      },
+      "wind_zone_utilization": {
+        "name": "Utnyttjandegrad"
+      },
+      "wind_zone_plant_count": {
+        "name": "Vindparker"
       }
     },
     "binary_sensor": {

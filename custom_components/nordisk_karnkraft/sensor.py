@@ -1,4 +1,4 @@
-"""Sensor entities for Swedish Power (nuclear and hydropower)."""
+"""Sensor entities for Swedish Power (nuclear, hydropower and wind power)."""
 
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ from .const import (
 )
 from .coordinator import NordicNuclearPowerCoordinator
 from .hydro_sensor import async_setup_hydro_entry
+from .wind_sensor import async_setup_wind_entry
 from .parser import BASE_URL
 from .runtime import SwedishPowerRuntimeData
 
@@ -589,3 +590,4 @@ async def async_setup_entry(
 
     async_add_entities(entities)
     await async_setup_hydro_entry(hass, entry, async_add_entities)
+    await async_setup_wind_entry(hass, entry, async_add_entities)

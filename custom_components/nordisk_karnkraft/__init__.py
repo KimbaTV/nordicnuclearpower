@@ -18,11 +18,14 @@ from .const import (
     DOMAIN,
     HYDRO_CARD_JS_URL,
     PLATFORMS,
+    WIND_CARD_JS_URL,
 )
 from .coordinator import NordicNuclearPowerCoordinator
 from .hydro_api import SwedishHydroClient
 from .hydro_coordinator import SwedishHydroCoordinator
 from .runtime import SwedishPowerRuntimeData
+from .wind_api import SwedishWindClient
+from .wind_coordinator import SwedishWindCoordinator
 
 type SwedishPowerConfigEntry = ConfigEntry[SwedishPowerRuntimeData]
 
@@ -37,6 +40,7 @@ async def async_register_card(hass: HomeAssistant) -> None:
     )
     add_extra_js_url(hass, CARD_JS_URL)
     add_extra_js_url(hass, HYDRO_CARD_JS_URL)
+    add_extra_js_url(hass, WIND_CARD_JS_URL)
     hass.data[DATA_CARD_REGISTERED] = True
 
 
@@ -57,9 +61,14 @@ async def async_setup_entry(
     hydro_coordinator = SwedishHydroCoordinator(hass, entry, hydro_client)
     await hydro_coordinator.async_refresh()
 
+    wind_client = SwedishWindClient(session)
+    wind_coordinator = SwedishWindCoordinator(hass, entry, wind_client)
+    await wind_coordinator.async_refresh()
+
     entry.runtime_data = SwedishPowerRuntimeData(
         nuclear=nuclear_coordinator,
         hydro=hydro_coordinator,
+        wind=wind_coordinator,
     )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

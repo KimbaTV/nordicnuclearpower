@@ -18,14 +18,18 @@ from .const import (
     CONF_COUNTRY,
     CONF_HYDRO_SCAN_INTERVAL,
     CONF_SCAN_INTERVAL,
+    CONF_WIND_SCAN_INTERVAL,
     COUNTRY_SE,
     DEFAULT_HYDRO_SCAN_INTERVAL,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_WIND_SCAN_INTERVAL,
     DOMAIN,
     MAX_HYDRO_SCAN_INTERVAL,
     MAX_SCAN_INTERVAL,
+    MAX_WIND_SCAN_INTERVAL,
     MIN_HYDRO_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
+    MIN_WIND_SCAN_INTERVAL,
     NAME,
 )
 
@@ -91,6 +95,12 @@ class SwedishPowerOptionsFlow(OptionsFlow):
                             DEFAULT_HYDRO_SCAN_INTERVAL,
                         )
                     ),
+                    CONF_WIND_SCAN_INTERVAL: int(
+                        user_input.get(
+                            CONF_WIND_SCAN_INTERVAL,
+                            DEFAULT_WIND_SCAN_INTERVAL,
+                        )
+                    ),
                 },
             )
 
@@ -102,6 +112,11 @@ class SwedishPowerOptionsFlow(OptionsFlow):
         current_hydro = int(
             self._config_entry.options.get(
                 CONF_HYDRO_SCAN_INTERVAL, DEFAULT_HYDRO_SCAN_INTERVAL
+            )
+        )
+        current_wind = int(
+            self._config_entry.options.get(
+                CONF_WIND_SCAN_INTERVAL, DEFAULT_WIND_SCAN_INTERVAL
             )
         )
         return self.async_show_form(
@@ -119,6 +134,15 @@ class SwedishPowerOptionsFlow(OptionsFlow):
                         vol.Range(
                             min=MIN_HYDRO_SCAN_INTERVAL,
                             max=MAX_HYDRO_SCAN_INTERVAL,
+                        ),
+                    ),
+                    vol.Required(
+                        CONF_WIND_SCAN_INTERVAL, default=current_wind
+                    ): vol.All(
+                        vol.Coerce(int),
+                        vol.Range(
+                            min=MIN_WIND_SCAN_INTERVAL,
+                            max=MAX_WIND_SCAN_INTERVAL,
                         ),
                     ),
                 }

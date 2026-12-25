@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Swedish Power",
-        "description": "Add live data for Sweden's six nuclear reactors and hydropower from nordiskkarnkraft.se, Kilowattlas/ENTSO-E and SMHI. Both dashboard cards are installed automatically and do not use an iframe.",
+        "description": "Add live data for Sweden's six nuclear reactors, hydropower and wind power from nordiskkarnkraft.se, Kilowattlas/ENTSO-E, SMHI and ECMWF. All three dashboard cards are installed automatically and do not use an iframe.",
         "data": {
           "country": "Country"
         }
@@ -17,10 +17,11 @@
     "step": {
       "init": {
         "title": "Swedish Power options",
-        "description": "Choose how often Home Assistant checks nuclear and hydropower sources. Nuclear updates every 5 minutes at the source; hydropower updates every 15 minutes.",
+        "description": "Choose how often Home Assistant checks nuclear, hydropower and wind power sources. Nuclear updates every 5 minutes at the source; hydropower and wind power update every 15 minutes.",
         "data": {
           "scan_interval": "Nuclear update interval (seconds)",
-          "hydro_scan_interval": "Hydropower update interval (seconds)"
+          "hydro_scan_interval": "Hydropower update interval (seconds)",
+          "wind_scan_interval": "Wind power update interval (seconds)"
         }
       }
     }
@@ -110,6 +111,36 @@
       },
       "hydro_zone_plant_count": {
         "name": "Plants"
+      },
+      "wind_total_output": {
+        "name": "Total output"
+      },
+      "wind_total_capacity": {
+        "name": "Total capacity"
+      },
+      "wind_utilization": {
+        "name": "Utilization"
+      },
+      "wind_plant_count": {
+        "name": "Wind farms"
+      },
+      "wind_last_updated": {
+        "name": "Last updated"
+      },
+      "wind_overview": {
+        "name": "Live snapshot"
+      },
+      "wind_zone_output": {
+        "name": "Output"
+      },
+      "wind_zone_capacity": {
+        "name": "Capacity"
+      },
+      "wind_zone_utilization": {
+        "name": "Utilization"
+      },
+      "wind_zone_plant_count": {
+        "name": "Wind farms"
       }
     },
     "binary_sensor": {

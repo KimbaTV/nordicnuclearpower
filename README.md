@@ -34,7 +34,7 @@ hacs.json                                   HACS metadata
 
 1. In Home Assistant, open **HACS**.
 2. Open the three-dot menu → **Custom repositories**.
-3. Add the repository URL: `https://github.com/KimbaTV/ha-nordic-nuclear-power`.
+3. Add the repository URL: `https://github.com/KimbaTV/nordicnuclearpower`.
 4. Choose category **Integration** and click **Add**.
 5. Find **Swedish Power** in HACS and click **Download**.
 6. Restart Home Assistant.

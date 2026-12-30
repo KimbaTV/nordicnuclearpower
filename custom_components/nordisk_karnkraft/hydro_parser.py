@@ -113,12 +113,30 @@ def _iso_from_millis(value: Any) -> str | None:
     )
 
 
+def _parse_country_assignments(page: str) -> dict[str, Any]:
+    """Parse the `a.hydro_mw=...;` form of the country summary."""
+    match = re.search(r"\b([A-Za-z_$][\w$]*)\.hydro_mw\s*=", page)
+    if not match:
+        return {}
+    pattern = (
+        rf"(?<![\w$.]){re.escape(match.group(1))}\.(\w+)\s*=\s*"
+        r'("(?:[^"\\]|\\.)*"|[^;,{}()<]+)'
+    )
+    result: dict[str, Any] = {}
+    for key, value in re.findall(pattern, page):
+        result.setdefault(key, _parse_js_scalar(value))
+    return result
+
+
 def parse_country_page(page: str) -> dict[str, Any]:
     """Parse the Swedish country summary embedded in the production page."""
-    match = re.search(r"countrySummaries:\{SE:\{([^{}]*)\}", page, re.S)
-    if not match:
-        raise HydroParseError("Could not find the Swedish country summary")
-    fields = _parse_js_fields(match.group(1))
+    # SE is not necessarily the first country in the object.
+    match = re.search(
+        r"countrySummaries:\{(?:\w+:\{[^{}]*\},)*?SE:\{([^{}]*)\}", page, re.S
+    )
+    fields = _parse_js_fields(match.group(1)) if match else {}
+    if not fields:
+        fields = _parse_country_assignments(page)
     if fields.get("hydro_mw") is None or fields.get("hydro_capacity_mw") is None:
         raise HydroParseError("Swedish hydropower totals are missing")
     return {

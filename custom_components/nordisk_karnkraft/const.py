@@ -27,7 +27,7 @@ SITE_URL = "https://www.nordiskkarnkraft.se/en/se"
 LIVE_URL = "https://www.nordiskkarnkraft.se/api/live/se"
 PAGE_URL = "https://www.nordiskkarnkraft.se/en/se"
 
-HYDRO_COUNTRY_URL = "https://app.kilowattlas.com/sv/elproduktion"
+HYDRO_COUNTRY_URL = "https://app.kilowattlas.com/sv/elproduktion/sverige/vattenkraft"
 HYDRO_ZONE_URL = (
     "https://app.kilowattlas.com/sv/elproduktion/sverige/region/zone/{zone}"
 )
